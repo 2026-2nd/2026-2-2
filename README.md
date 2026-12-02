@@ -6,7 +6,7 @@
 
 > 주제 변경: 처음 제안서(2026-11-03, [`docs/Team2_proposal_2026-11-03_airbnb.pdf`](docs/Team2_proposal_2026-11-03_airbnb.pdf))의 주제는 Airbnb 숙소 가격 예측이었으며, 이후 지하철 동선 수요 예측으로 바꾸었습니다. 바뀐 주제의 제안서는 [`docs/Team2_proposal.docx`](docs/Team2_proposal.docx) 입니다.
 
-**바로가기**: [실행 환경](#6-실행-환경) · [실행 방법 (VS Code)](#7-실행-방법) · [결과 사이트](#결과-사이트-로컬) · [데이터 상세](data/README.md) · [노트북](notebooks/subway_od_model.ipynb) · [그래프](results/figures)
+**바로가기**: [실행 환경](#6-실행-환경) · [실행 방법](#7-실행-방법) · [결과 사이트](#결과-사이트-로컬) · [데이터 상세](data/README.md) · [판단 기록](docs/DECISIONS.md) · [그래프](results/figures)
 
 ## 1. 프로젝트 개요
 
@@ -37,7 +37,7 @@
 - **관측 기간**: 2026-06-01(월) ~ 2026-08-31(월) 평일 66일(6월 22일, 7월 23일, 8월 21일, 주말 제외). 승차 시각은 출근 07:00 ~ 09:55, 퇴근 17:00 ~ 19:55 이며 5분 단위로 기록되어 있습니다.
 - **출처 상세**: ① 제공 서울교통공사 데이터팀, 공공데이터포털 등록 2026-09-28, CSV 3개를 담은 ZIP. ② 제공 국가철도공단(철도데이터포털), 파일 `전체_도시철도역사정보_20260630.xlsx`.
 - **개인정보 없음**: 합성데이터는 원본의 통계적 특성으로 새로 만든 데이터로, 실제 개인의 이용 내역이 들어 있지 않습니다. 원본 열은 이용일자, 요일, 승차시각, 승차호선, 승차역, 하차호선, 하차역, 이동시간_분, 누적거리, 시간대구분입니다.
-- **저장소에 올린 데이터**: `data/` 에 ② 엑셀에서 뽑은 역 좌표(`raw/`)와, ①·②를 집계·매칭한 결과(`processed/`, `map/`)를 올렸습니다. 노트북은 이 파일만 읽으므로 저장소만 받으면 바로 실행됩니다. 원본 ZIP(약 34MB)과 엑셀은 위 출처 URL에서 받을 수 있습니다. 파일별 행·열 수와 열 설명은 [`data/README.md`](data/README.md) 에 있습니다.
+- **저장소에 올린 데이터**: `data/` 에 ② 엑셀에서 뽑은 역 좌표(`raw/`)와, ①·②를 집계·매칭한 결과(`processed/`, `map/`)를 올렸습니다. 분석 스크립트는 이 파일만 읽으므로 저장소만 받으면 바로 실행됩니다. 원본 ZIP(약 34MB)과 엑셀은 위 출처 URL에서 받을 수 있습니다. 파일별 행·열 수와 열 설명은 [`data/README.md`](data/README.md) 에 있습니다.
 
 | 파일 | 내용 | 만드는 방법 |
 | --- | --- | --- |
@@ -68,7 +68,7 @@
 
 ### 실험 설계
 
-> 분석 단위, 특성, 분할 방식, 하이퍼파라미터 범위, 노선 후보 기준값처럼 분석자가 정한 것은 노트북의 **「판단 기록」** 칸(12곳)에 무엇을 왜 그렇게 정했는지와 그 한계를 적었습니다. 목록은 노트북 맨 앞 「이 노트북에서 사람이 판단한 것」 표에 있습니다.
+> 분석 단위, 특성, 분할 방식, 하이퍼파라미터 범위, 노선 후보 기준값처럼 분석자가 정한 것은 [`docs/DECISIONS.md`](docs/DECISIONS.md) 의 **판단 기록**(12곳)에 무엇을 왜 그렇게 정했는지와 그 한계를 적었습니다. 절 번호는 `src/` 스크립트의 주석·출력에 붙은 번호와 같습니다.
 
 - **분할**: 동선 이름 목록을 `train_test_split(random_state=42)` 으로 나눔. 테스트 20 %, 남은 것의 20 % 가 검증 세트. 같은 동선이 두 세트에 걸치지 않아 「처음 보는 동선」을 평가합니다.
 - **모델**: 세 모델 모두 같은 분할과 같은 지표를 씁니다.
@@ -112,7 +112,7 @@
 
 ### 그래프 (`results/figures/`, 15개)
 
-`fig01` ~ `fig13` 은 노트북이, `fig14` · `fig15` 는 `src/plot_flow_maps.py` 가 저장합니다.
+`fig01` ~ `fig05` 는 `src/eda_figures.py`, `fig06` ~ `fig11` 은 `src/train_models.py`, `fig12` · `fig13` 은 `src/recommend_routes.py`, `fig14` · `fig15` 는 `src/plot_flow_maps.py` 가 저장합니다.
 
 | 파일 | 내용 |
 | --- | --- |
@@ -135,7 +135,7 @@
 ### 시간대별 동선 지도
 
 - `fig14_flow_map_by_hour.png`: 시각마다 이동이 많은 상위 100개 동선을 지도에 그린 그림입니다. 선이 굵을수록 건수가 많습니다(출근 파랑, 퇴근 주황).
-- `fig15_new_route_corridors_map.png`: 노트북에서 구한 신규 노선 후보와 노선 축을 지도에 그린 그림입니다. 굵은 선이 축의 대표 구간입니다.
+- `fig15_new_route_corridors_map.png`: `src/recommend_routes.py` 가 구한 신규 노선 후보와 노선 축을 지도에 그린 그림입니다. 굵은 선이 축의 대표 구간입니다.
 - **배경 지도**: `python src/plot_flow_maps.py` 를 인터넷이 되는 곳에서 실행하면 CARTO(OpenStreetMap 기반) 배경 지도 타일을 받아 깔고, 받은 타일은 `data/map/tile_cache/` 에 저장해 다음부터 다시 씁니다(저장소에는 올리지 않음). 인터넷이 없거나 `--no-basemap` 을 주면 배경 대신 회색 노선 골격 위에 그립니다. 좌표는 웹 지도와 같은 메르카토르 방식으로 바꿔 그려 배경과 어긋나지 않습니다.
 - 회색 노선선은 같은 노선 역들을 가장 짧게 잇는 선(최소신장트리)으로 그린 근사입니다. 실제 선로가 아니며, 시각화에만 쓰고 모델에는 쓰지 않습니다.
 
@@ -153,10 +153,10 @@ python src/serve_site.py --lan    # 같은 와이파이의 휴대폰 등에서 h
 | 배경 지도 | 오른쪽 위 ▦ 버튼으로 밝은 지도(CARTO) → 기본 지도(OpenStreetMap) → 배경 없음 순서로 바꿈 |
 | 상위 동선 | 승차 시각(전체, 07 ~ 19시)별 이동이 많은 동선. 선 굵기 = 건수, 선에 마우스를 올리면 건수·평균 시간 |
 | 역 승하차 | 시각별 역마다 승차·하차 인원. 파랑 = 출발이 많은 역, 주황 = 도착이 많은 역 |
-| 신규 노선 후보 | 노트북 12 · 13절의 후보 300개를 노선 축 색으로. 예측 이용·실제 건수·절약 시간·점수 |
+| 신규 노선 후보 | `src/recommend_routes.py`(12 · 13절)의 후보 300개를 노선 축 색으로. 예측 이용·실제 건수·절약 시간·점수 |
 | 왼쪽 표 | 모델 비교(테스트 세트), 노선 축 요약 |
 
-- 읽는 파일: `data/map/*.csv`, `results/*.csv`. 노트북을 다시 실행하면 새로고침만으로 반영됩니다.
+- 읽는 파일: `data/map/*.csv`, `results/*.csv`. `python run_all.py` 로 다시 실행하면 새로고침만으로 반영됩니다.
 - 배경 지도(CARTO·OpenStreetMap)는 인터넷이 있을 때 브라우저가 받아 깝니다. 밝은 지도를 못 받으면 기본 지도로 바꿔 받고, 둘 다 안 되면 노선 골격 위에 그대로 그려집니다.
 - 서버는 `site/`, `data/map/`, `results/` 폴더만 보여 주고 나머지는 막습니다. `--lan` 은 같은 네트워크의 누구나 접속할 수 있으니 공용 와이파이에서는 쓰지 마세요.
 - `site/index.html` 을 파일로 바로 열면 데이터를 읽지 못합니다(브라우저 보안). 꼭 위 명령으로 여세요.
@@ -167,13 +167,15 @@ python src/serve_site.py --lan    # 같은 와이파이의 휴대폰 등에서 h
 2026-2-2/
 ├── README.md
 ├── requirements.txt          # 라이브러리 버전 고정
+├── run_all.py                # 전체 실행 (테스트 → 탐색적 분석 → 모델 비교 → 노선 후보 → 지도 그림)
 ├── .gitignore                # 원본 ZIP·엑셀, 캐시, 가상환경 제외
-├── .vscode/                  # VS Code 설정 (노트북 실행 폴더, 권장 확장)
+├── .github/
+│   └── pull_request_template.md    # PR 작성 양식
 ├── data/
 │   ├── README.md             # 데이터 출처·파일·열 설명
 │   ├── raw/
 │   │   └── kric_stations.csv       # ② 엑셀에서 뽑은 역 좌표 (1,099행)
-│   ├── processed/            # 집계·매칭 결과 → 노트북 입력
+│   ├── processed/            # 집계·매칭 결과 → 분석 입력
 │   │   ├── od_hour.csv             # 동선 × 승차 시각별 건수 (109,558행)
 │   │   ├── stations_in_trips.csv   # 데이터에 나온 역 639개
 │   │   ├── stations_matched.csv    # 역 639개의 위도·경도
@@ -184,20 +186,26 @@ python src/serve_site.py --lan    # 같은 와이파이의 휴대폰 등에서 h
 │       ├── hourly_totals.csv       # 시각별 전체 건수
 │       └── network_edges.csv       # 노선별 역 연결선
 ├── src/
-│   ├── aggregate_raw.py      # 원본 ZIP → data/processed/ 집계
-│   ├── match_stations.py     # 역 좌표 매칭
-│   ├── build_map_data.py     # 지도용 CSV → data/map/
+│   ├── aggregate_raw.py      # (원본 처리) 원본 ZIP → data/processed/ 집계
+│   ├── match_stations.py     # (원본 처리) 역 좌표 매칭
+│   ├── build_map_data.py     # (원본 처리) 지도용 CSV → data/map/
+│   ├── features.py           # 1 · 3 · 4 · 5절: 데이터 읽기, 특성 14개, 동선 단위 분할, 평가 함수
+│   ├── eda_figures.py        # 2절: 탐색적 분석 (fig01 ~ fig05)
+│   ├── train_models.py       # 6 ~ 11절: 세 모델 비교, 최종 모델, 학습 곡선, 중요도 (fig06 ~ fig11)
+│   ├── recommend_routes.py   # 12 · 13절: 신규 직결 노선 후보와 노선 축 (fig12, fig13)
 │   ├── plot_flow_maps.py     # 배경 지도 위 동선·노선 후보 그림 (fig14, fig15)
 │   └── serve_site.py         # 결과 사이트 로컬 서버
+├── tests/
+│   └── test_pipeline.py      # 데이터·특성·분할·누수·평가 함수 테스트 (11개)
 ├── site/index.html           # 결과 사이트 (지도·표)
-├── notebooks/
-│   └── subway_od_model.ipynb # 특성 → 모델 비교 → 신규 노선 후보 (본 실험, 출력 포함)
 ├── results/
 │   ├── figures/              # 그래프 15개
 │   ├── model_scores.csv      # 모델 × 세트 지표
+│   ├── best_model.json       # 최종 모델 이름과 하이퍼파라미터
 │   ├── new_route_candidates.csv
 │   └── new_route_corridors.csv
 └── docs/
+    ├── DECISIONS.md                           # 판단 기록 (무엇을 왜 그렇게 정했는지와 한계)
     ├── Team2_proposal.docx                    # 제안서 (주제 변경본)
     └── Team2_proposal_2026-11-03_airbnb.pdf   # 처음 제안서 (Airbnb 주제)
 ```
@@ -207,59 +215,72 @@ python src/serve_site.py --lan    # 같은 와이파이의 휴대폰 등에서 h
 | 항목 | 버전 |
 | --- | --- |
 | Python | **3.12** |
-| 편집기 | Visual Studio Code + Python 확장, Jupyter 확장 |
 | numpy | 2.5.3 |
 | pandas | 3.0.5 |
 | scikit-learn | 1.9.1 |
 | matplotlib | 3.11.2 |
 | networkx | 3.7 (지도용 노선선에만 사용) |
-| ipykernel | 7.4.0 (VS Code 에서 노트북 실행) |
 
 - `requirements.txt` 에 위 버전을 고정했습니다. 고정한 라이브러리는 모두 Python 3.12 를 지원합니다.
-- 결과 숫자는 위 라이브러리 버전으로 처음부터 두 번 실행해 같은 값을 얻었습니다. 저장된 노트북 출력의 첫 셀에 찍힌 Python 버전은 그 실행 환경의 값입니다. 3.12 에서 다시 실행하면 3.12 로 바뀝니다.
-- 네트워크 연결·외부 인증키·GPU 가 필요 없습니다. 노트북 전체 실행은 CPU 2코어에서 약 4분입니다.
+- 결과 숫자는 위 라이브러리 버전으로 처음부터 두 번 실행해 같은 값을 얻었습니다.
+- 네트워크 연결·외부 인증키·GPU 가 필요 없습니다(지도 그림의 배경 타일만 인터넷이 있을 때 받음). `python run_all.py` 전체 실행은 CPU 2코어에서 약 3 ~ 4분입니다.
+- 편집기는 무엇이든 됩니다. 모든 단계를 터미널의 `python` 명령으로 실행합니다.
 - 난수 seed 는 모두 42 입니다(`train_test_split`, 모델, `KMeans`, 표본 추출, 학습 곡선의 동선 섞기).
 
 ## 7. 실행 방법
 
-### VS Code 에서 노트북 실행
-
-1. Python 3.12 와 VS Code 를 설치하고, VS Code 에서 **Python**, **Jupyter** 확장을 설치합니다 (저장소를 열면 설치를 권하는 알림이 뜹니다).
-2. 저장소를 받고 VS Code 로 폴더를 엽니다.
-   ```bash
-   git clone https://github.com/2026-2nd/2026-2-2.git
-   code 2026-2-2
-   ```
-3. VS Code 터미널(`` Ctrl + ` ``)에서 Python 3.12 가상환경을 만들고 패키지를 설치합니다.
-   ```bash
-   # Windows
-   py -3.12 -m venv .venv
-   .venv\Scripts\activate
-   # macOS / Linux
-   python3.12 -m venv .venv
-   source .venv/bin/activate
-
-   pip install -r requirements.txt
-   ```
-4. `notebooks/subway_od_model.ipynb` 를 열고, 오른쪽 위 **커널 선택**에서 `.venv (Python 3.12)` 를 고른 뒤 **모두 실행(Run All)** 을 누릅니다.
-   - `results/` 에 지표·후보 CSV, `results/figures/` 에 fig01 ~ fig13 이 저장됩니다.
-   - 노트북은 `notebooks/` 폴더를 기준으로 `../data/processed/` 를 읽습니다. `.vscode/settings.json` 에 이 실행 폴더를 지정해 두었습니다.
-5. 실행이 끝나면 저장(`Ctrl + S`)해 출력까지 노트북에 남깁니다.
-
-### 그림·사이트·원본 처리 (같은 터미널, 저장소 맨 위 폴더에서)
+### 설치 (저장소 맨 위 폴더에서)
 
 ```bash
-python src/plot_flow_maps.py                             # 배경 지도 위 동선·노선 후보 그림 (fig14, fig15)
-python src/serve_site.py                                 # 결과 사이트 → http://localhost:8000/site/
+git clone https://github.com/2026-2nd/2026-2-2.git
+cd 2026-2-2
 
-# (선택) 원본부터 다시 만들 때: ① ZIP 을 data/raw/ 에 두고 차례로 실행
+# Windows
+py -3.12 -m venv .venv
+.venv\Scripts\activate
+# macOS / Linux
+python3.12 -m venv .venv
+source .venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+### 전체 실행
+
+```bash
+python run_all.py
+```
+
+아래 다섯 단계를 차례로 실행합니다. 한 단계가 실패하면 거기서 멈춥니다. `python run_all.py --list` 로 단계를 보고, `--only train,routes` 처럼 일부만 실행할 수 있습니다.
+
+| 키 | 명령 | 하는 일 | 출력 |
+| --- | --- | --- | --- |
+| `test` | `python -m unittest discover -s tests -v` | 데이터·특성·분할·누수·평가 함수 점검 (11개) | 화면 |
+| `eda` | `python src/eda_figures.py` | 탐색적 분석 | fig01 ~ fig05 |
+| `train` | `python src/train_models.py` | 세 모델 학습·튜닝, 최종 모델 선택, 테스트 세트 평가, 학습 곡선, 중요도 (약 3분) | `results/model_scores.csv`, `results/best_model.json`, fig06 ~ fig11 |
+| `routes` | `python src/recommend_routes.py` | 신규 직결 노선 후보와 노선 축 | `results/new_route_candidates.csv`, `results/new_route_corridors.csv`, fig12, fig13 |
+| `maps` | `python src/plot_flow_maps.py` | 배경 지도 위 동선·노선 후보 그림 (인터넷이 없으면 배경 없이) | fig14, fig15 |
+
+- `data/processed/` 와 `data/map/` 이 저장소에 있으므로 원본 없이도 바로 실행됩니다.
+- 정상 실행 확인: `train` 단계의 테스트 R² 가 부스팅 0.823, `routes` 단계의 기준 속도가 0.37 km/분, k 가 6 이면 README 의 결과와 같습니다.
+
+### 결과 사이트
+
+```bash
+python src/serve_site.py          # http://localhost:8000/site/
+```
+
+### (선택) 원본부터 다시 만들기
+
+① 합성데이터 ZIP 을 `data/raw/` 에 두고, ② 엑셀의 6개 열을 `data/raw/kric_stations.csv` 로 저장한 뒤 실행합니다.
+
+```bash
+python run_all.py --from-raw data/raw/<합성데이터>.zip
+# 단계별로 실행할 때
 python src/aggregate_raw.py data/raw/<합성데이터>.zip data/processed
 python src/match_stations.py data/processed data/raw
 python src/build_map_data.py data/processed data/map
 ```
-
-- `data/processed/` 가 저장소에 있으므로 원본 없이도 노트북은 바로 실행됩니다.
-- 정상 실행 확인: 노트북 9절의 테스트 R² 가 부스팅 0.823, 12절 기준 속도가 0.37 km/분, 13절 k 가 6 이면 README 의 결과와 같습니다.
 
 ## 8. 한계
 
@@ -303,7 +324,7 @@ python src/build_map_data.py data/processed data/map
 | `fix` | 버그 수정 | `fix: 역 좌표 매칭 오류 수정` |
 | `docs` | README 등 문서 수정 | `docs: README에 실행 방법 추가` |
 | `data` | 데이터 처리, 전처리 결과 변경 | `data: 동선×시각 집계 갱신` |
-| `refactor` | 동작은 그대로 두고 코드 구조 개선 | `refactor: 특성 생성 셀 정리` |
+| `refactor` | 동작은 그대로 두고 코드 구조 개선 | `refactor: 특성 생성 함수 정리` |
 | `test` | 검증, 테스트 코드 추가·수정 | `test: 테스트셋 평가 추가` |
 | `chore` | 설정, 패키지, 폴더 구조 등 기타 작업 | `chore: requirements.txt 추가` |
 

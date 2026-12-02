@@ -2,7 +2,7 @@
 
 목적
     site/index.html(결과 사이트)과 src/plot_flow_maps.py 가 읽을 작은 CSV 들을 만든다.
-    모델(노트북)과는 별개이며, 여기서 만든 파일은 시각화에만 쓴다.
+    모델(src/train_models.py)과는 별개이며, 여기서 만든 파일은 시각화에만 쓴다.
 
 사용법 (저장소 맨 위 폴더에서)
     python src/build_map_data.py data/processed data/map
@@ -35,7 +35,7 @@ print("총 이용 건수:", od.n.sum())                       # 3,000,000 확인
 
 # ── 0. 역 → 장소(환승역 하나로) ─────────────────────────────────────
 # 같은 이름(정규화 키)의 역은 환승역 하나로 묶는다. 양평처럼 동명이역은 호선별로 구분
-#   노트북 1절과 같은 규칙 → 지도와 모델이 같은 장소 544개를 씀
+#   src/features.py 의 1절과 같은 규칙 → 지도와 모델이 같은 장소 544개를 씀
 st["place"] = st["key"]
 st.loc[(st.key == "양평") & (st.line == "중앙선"), "place"] = "양평(경의중앙선)"
 place = (st.groupby("place")
@@ -104,7 +104,7 @@ ht.rename(columns={"n": "trips"}).to_csv(f"{OUT}/hourly_totals.csv", index=False
 # 실제 선로 좌표가 없으므로, 같은 호선의 역들을 「전체 길이가 가장 짧게」 잇는 선으로 노선 모양을 흉내 낸다.
 # 시각화용 근사일 뿐이며 순환선(2호선)은 고리 한 곳이 끊겨 보일 수 있다.
 def hav(p, q):
-    """두 점 (위도, 경도) 사이 거리(km), 하버사인 공식. 노트북 3절의 haversine 과 같은 계산."""
+    """두 점 (위도, 경도) 사이 거리(km), 하버사인 공식. src/features.py 의 haversine 과 같은 계산."""
     la1, lo1, la2, lo2 = map(np.radians, [p[0], p[1], q[0], q[1]])   # 도 → 라디안
     d = np.sin((la2 - la1) / 2) ** 2 + np.cos(la1) * np.cos(la2) * np.sin((lo2 - lo1) / 2) ** 2
     return 6371 * 2 * np.arcsin(np.sqrt(d))              # 6371 = 지구 반지름(km)

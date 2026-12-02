@@ -1,4 +1,0 @@
-{
-  // VS Code 가 이 저장소를 열 때 설치를 권하는 확장
-  "recommendations": ["ms-python.python", "ms-toolsai.jupyter"]
-}
