@@ -5,4 +5,3 @@ pandas==3.0.5
 scikit-learn==1.9.1
 matplotlib==3.11.2
 networkx==3.7       # src/build_map_data.py 의 지도용 노선선 그리기에만 사용
-ipykernel==7.4.0    # VS Code 에서 노트북(.ipynb)을 실행하는 커널
