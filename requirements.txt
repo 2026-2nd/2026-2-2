@@ -1,0 +1,8 @@
+# Python 3.12 기준 (아래 고정 버전은 모두 Python 3.12 를 지원)
+# 결과를 만든 라이브러리 버전과 같게 고정해 같은 숫자가 나오게 함
+numpy==2.5.3
+pandas==3.0.5
+scikit-learn==1.9.1
+matplotlib==3.11.2
+networkx==3.7       # src/build_map_data.py 의 지도용 노선선 그리기에만 사용
+ipykernel==7.4.0    # VS Code 에서 노트북(.ipynb)을 실행하는 커널

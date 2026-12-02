@@ -1,0 +1,4 @@
+{
+  // 노트북을 노트북 파일이 있는 폴더(notebooks/)에서 실행 → ../data/processed/ 경로가 맞음
+  "jupyter.notebookFileRoot": "${fileDirname}"
+}
