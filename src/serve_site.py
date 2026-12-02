@@ -1,4 +1,4 @@
-"""분석 결과를 내 노트북(컴퓨터)에서 웹 사이트로 띄운다.
+"""분석 결과를 내 컴퓨터에서 웹 사이트로 띄운다.
 
 목적
     site/index.html 이 data/map/ 과 results/ 의 CSV 를 읽어 지도·표로 보여 준다.
@@ -9,7 +9,7 @@
 사용법 (저장소 맨 위 폴더에서)
     python src/serve_site.py               # http://localhost:8000/site/ 를 브라우저로 염
     python src/serve_site.py --port 8080   # 다른 포트
-    python src/serve_site.py --lan         # 같은 와이파이의 휴대폰·다른 컴퓨터에서도 접속 (노트북 IP 주소로)
+    python src/serve_site.py --lan         # 같은 와이파이의 휴대폰·다른 컴퓨터에서도 접속 (내 컴퓨터 IP 주소로)
     종료: 터미널에서 Ctrl + C
 
 보안
@@ -54,7 +54,7 @@ class Handler(SimpleHTTPRequestHandler):
         super().do_HEAD()
 
     def end_headers(self):
-        self.send_header("Cache-Control", "no-store")              # 노트북을 다시 실행해 CSV 가 바뀌면 새로고침에 바로 반영
+        self.send_header("Cache-Control", "no-store")              # 분석을 다시 실행해 CSV 가 바뀌면 새로고침에 바로 반영
         super().end_headers()
 
     def log_message(self, fmt, *args):                             # 요청마다 찍히는 기록은 생략 (오류만 표시)
@@ -81,7 +81,7 @@ def main():
 
     for need in ["site/index.html", "data/map/flows_top.csv", "results/new_route_candidates.csv"]:
         if not os.path.exists(os.path.join(ROOT, need)):
-            sys.exit(f"필요한 파일이 없습니다: {need}\n  README 의 실행 방법대로 노트북과 스크립트를 먼저 실행하세요.")
+            sys.exit(f"필요한 파일이 없습니다: {need}\n  README 의 실행 방법대로 python run_all.py 를 먼저 실행하세요.")
 
     host = "0.0.0.0" if args.lan else "127.0.0.1"                 # 127.0.0.1 = 내 컴퓨터에서만 접속 가능
     try:

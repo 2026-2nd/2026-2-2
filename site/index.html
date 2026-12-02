@@ -8,7 +8,7 @@
 <!--
   분석 결과 사이트 (2026-2 기계학습기초 2팀)
   실행: 저장소 맨 위 폴더에서 `python src/serve_site.py` → http://localhost:8000/site/
-  읽는 파일: ../data/map/*.csv (src/build_map_data.py), ../results/*.csv (노트북)
+  읽는 파일: ../data/map/*.csv (src/build_map_data.py), ../results/*.csv (src/train_models.py, src/recommend_routes.py)
   외부 라이브러리 없이 SVG 로 직접 그림. 배경 지도 타일만 인터넷에서 받음 (없으면 노선 골격만 표시)
 -->
 <style>
@@ -424,7 +424,7 @@ window.addEventListener("resize", fitHome);
       load("../results/new_route_corridors.csv"), load("../results/model_scores.csv")]);
   } catch (err) {
     msg.style.display = "flex";
-    msg.innerHTML = `데이터를 읽지 못했습니다: ${err.message}<br>노트북과 <code>src/build_map_data.py</code> 를 먼저 실행했는지 확인하세요.`;
+    msg.innerHTML = `데이터를 읽지 못했습니다: ${err.message}<br><code>python run_all.py</code> 를 먼저 실행했는지 확인하세요.`;
     return;
   }
   D.corr.sort((a, b) => b.saved_person_min - a.saved_person_min);

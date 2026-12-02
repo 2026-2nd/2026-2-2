@@ -13,7 +13,7 @@
 입력
     data/map/flows_top.csv              시간대별 상위 동선 (src/build_map_data.py)
     data/map/network_edges.csv          노선별 역 연결선 (배경 없을 때의 골격)
-    results/new_route_candidates.csv    신규 노선 후보 300개와 노선 축 번호 (노트북 12 · 13절)
+    results/new_route_candidates.csv    신규 노선 후보 300개와 노선 축 번호 (src/recommend_routes.py)
 출력
     results/figures/fig14_flow_map_by_hour.png       07 ~ 19시 6칸 동선 지도
     results/figures/fig15_new_route_corridors_map.png 노선 축별 후보 구간 지도
@@ -106,7 +106,7 @@ def setup_ax(ax, bg, edges, z):
 def main():
     ap = argparse.ArgumentParser(description="배경 지도 위에 동선·노선 후보 그림을 그립니다.")
     ap.add_argument("--map", default="data/map", help="지도용 집계 폴더")
-    ap.add_argument("--results", default="results", help="노트북 결과 폴더")
+    ap.add_argument("--results", default="results", help="분석 결과 폴더 (src/recommend_routes.py 출력)")
     ap.add_argument("--out", default="results/figures", help="그림 저장 폴더")
     ap.add_argument("--no-basemap", action="store_true", help="배경 지도 없이 그림 (인터넷 불필요)")
     ap.add_argument("--zoom", type=int, default=12, help="배경 타일 확대 단계 (기본 12)")
