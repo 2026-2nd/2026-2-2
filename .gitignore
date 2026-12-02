@@ -1,0 +1,10 @@
+# 원본 합성데이터(약 34MB ZIP)와 역사정보 엑셀은 저장소에 올리지 않는다 (data/README.md 참고)
+data/raw/*.zip
+data/raw/*.xlsx
+/raw/
+*.zip
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.venv/
+data/map/tile_cache/
