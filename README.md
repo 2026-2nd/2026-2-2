@@ -333,7 +333,7 @@ python src/build_map_data.py data/processed data/map
 | 데이터 수집·전처리 | 김승범 |
 | EDA | 김승범 |
 | 모델 학습 | 김승범 |
-| 검증 및 테스트 | 김승범, 이형준 (공동) |
+| 검증 및 테스트 | 김승범 |
 
 ### 저장소 운영
 
